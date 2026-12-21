@@ -1,0 +1,271 @@
+{
+  "boundaries": {
+    "train_end": "2019-04-08T19:30:00",
+    "validation_start": "2019-04-08T19:45:00",
+    "validation_end": "2019-05-11T17:30:00",
+    "test_start": "2019-05-11T17:45:00",
+    "test_end": "2019-06-13T15:45:00"
+  },
+  "inner_n_windows": 91,
+  "selected_model": "AutoRidge",
+  "selected_models": [
+    "AutoRidge",
+    "SeasonalNaive",
+    "AutoLGBM",
+    "AutoRandomForest"
+  ],
+  "ensemble_weights": {
+    "AutoRidge": 0.29305904416169354,
+    "SeasonalNaive": 0.28793994976407666,
+    "AutoLGBM": 0.21351375455123026,
+    "AutoRandomForest": 0.20548725152299954
+  },
+  "tuning_logs": {
+    "SeasonalNaive": [],
+    "AutoRidge": [
+      {
+        "origin": "2019-04-08T19:30:00",
+        "best_config": {
+          "model_params": {
+            "fit_intercept": false,
+            "alpha": 4.562047171833269
+          },
+          "mlf_init_params": {
+            "lags": [
+              96
+            ],
+            "target_transforms": [
+              "<mlforecast.target_transforms.Differences object at 0x11f7ab4d0>",
+              "<mlforecast.target_transforms.LocalStandardScaler object at 0x11f7ab4a0>"
+            ],
+            "lag_transforms": null,
+            "date_features": null,
+            "num_threads": 1
+          },
+          "mlf_fit_params": {}
+        },
+        "inner_score": 0.21366987683227476,
+        "inner_n_windows": 91,
+        "inner_step_size": 96,
+        "inner_refit": true,
+        "num_samples": 3
+      }
+    ],
+    "AutoRandomForest": [
+      {
+        "origin": "2019-04-08T19:30:00",
+        "best_config": {
+          "model_params": {
+            "n_estimators": 48,
+            "max_depth": 7,
+            "min_samples_leaf": 13,
+            "max_features": 0.85,
+            "n_jobs": 1,
+            "random_state": 42
+          },
+          "mlf_init_params": {
+            "lags": [
+              96
+            ],
+            "target_transforms": [
+              "<mlforecast.target_transforms.GlobalSklearnTransformer object at 0x11f7ab4a0>",
+              "<mlforecast.target_transforms.LocalStandardScaler object at 0x11f7a97c0>"
+            ],
+            "lag_transforms": {
+              "1": [
+                "ExponentiallyWeightedMean(alpha=0.9)"
+              ]
+            },
+            "date_features": null,
+            "num_threads": 1
+          },
+          "mlf_fit_params": {}
+        },
+        "inner_score": 0.484953596825028,
+        "inner_n_windows": 91,
+        "inner_step_size": 96,
+        "inner_refit": true,
+        "num_samples": 3
+      }
+    ],
+    "AutoLGBM": [
+      {
+        "origin": "2019-04-08T19:30:00",
+        "best_config": {
+          "model_params": {
+            "n_estimators": 70,
+            "num_leaves": 14,
+            "learning_rate": 0.06,
+            "objective": "l1",
+            "verbosity": -1,
+            "deterministic": true,
+            "force_col_wise": true,
+            "n_jobs": 1,
+            "random_state": 42
+          },
+          "mlf_init_params": {
+            "lags": [
+              96
+            ],
+            "target_transforms": [
+              "<mlforecast.target_transforms.GlobalSklearnTransformer object at 0x11f7ab4d0>",
+              "<mlforecast.target_transforms.Differences object at 0x11f352480>",
+              "<mlforecast.target_transforms.LocalStandardScaler object at 0x11f479ca0>"
+            ],
+            "lag_transforms": null,
+            "date_features": null,
+            "num_threads": 1
+          },
+          "mlf_fit_params": {}
+        },
+        "inner_score": 0.5037168302914793,
+        "inner_n_windows": 91,
+        "inner_step_size": 96,
+        "inner_refit": true,
+        "num_samples": 3
+      }
+    ]
+  },
+  "models": {
+    "SeasonalNaive": {
+      "params": {
+        "name": "SeasonalNaive",
+        "params": {
+          "season_length": 96
+        },
+        "per_series_params": {}
+      },
+      "capabilities": {
+        "uses_historical_covariates": false,
+        "uses_future_covariates": false,
+        "requires_future_covariates_in_history": false,
+        "required_future_covariate_cols": [],
+        "min_history": 192,
+        "context_length": null,
+        "tuning_mode": "fixed",
+        "update_mode": "frozen",
+        "supported_update_modes": [
+          "frozen"
+        ]
+      }
+    },
+    "AutoRidge": {
+      "params": {
+        "model_params": {
+          "fit_intercept": false,
+          "alpha": 4.562047171833269
+        },
+        "mlf_init_params": {
+          "lags": [
+            96
+          ],
+          "target_transforms": [
+            "<mlforecast.target_transforms.Differences object at 0x11f33e870>",
+            "<mlforecast.target_transforms.LocalStandardScaler object at 0x11600df10>"
+          ],
+          "lag_transforms": null,
+          "date_features": null,
+          "num_threads": 1
+        },
+        "mlf_fit_params": {}
+      },
+      "capabilities": {
+        "uses_historical_covariates": false,
+        "uses_future_covariates": false,
+        "requires_future_covariates_in_history": false,
+        "required_future_covariate_cols": [],
+        "min_history": 2,
+        "context_length": 672,
+        "tuning_mode": "fixed",
+        "update_mode": "frozen",
+        "supported_update_modes": [
+          "frozen"
+        ]
+      }
+    },
+    "AutoRandomForest": {
+      "params": {
+        "model_params": {
+          "n_estimators": 48,
+          "max_depth": 7,
+          "min_samples_leaf": 13,
+          "max_features": 0.85,
+          "n_jobs": 1,
+          "random_state": 42
+        },
+        "mlf_init_params": {
+          "lags": [
+            96
+          ],
+          "target_transforms": [
+            "<mlforecast.target_transforms.GlobalSklearnTransformer object at 0x11f930bf0>",
+            "<mlforecast.target_transforms.LocalStandardScaler object at 0x11f8acd40>"
+          ],
+          "lag_transforms": {
+            "1": [
+              "ExponentiallyWeightedMean(alpha=0.9)"
+            ]
+          },
+          "date_features": null,
+          "num_threads": 1
+        },
+        "mlf_fit_params": {}
+      },
+      "capabilities": {
+        "uses_historical_covariates": false,
+        "uses_future_covariates": false,
+        "requires_future_covariates_in_history": false,
+        "required_future_covariate_cols": [],
+        "min_history": 2,
+        "context_length": 672,
+        "tuning_mode": "fixed",
+        "update_mode": "frozen",
+        "supported_update_modes": [
+          "frozen"
+        ]
+      }
+    },
+    "AutoLGBM": {
+      "params": {
+        "model_params": {
+          "n_estimators": 70,
+          "num_leaves": 14,
+          "learning_rate": 0.06,
+          "objective": "l1",
+          "verbosity": -1,
+          "deterministic": true,
+          "force_col_wise": true,
+          "n_jobs": 1,
+          "random_state": 42
+        },
+        "mlf_init_params": {
+          "lags": [
+            96
+          ],
+          "target_transforms": [
+            "<mlforecast.target_transforms.GlobalSklearnTransformer object at 0x11f791160>",
+            "<mlforecast.target_transforms.Differences object at 0x11f790650>",
+            "<mlforecast.target_transforms.LocalStandardScaler object at 0x11e76c470>"
+          ],
+          "lag_transforms": null,
+          "date_features": null,
+          "num_threads": 1
+        },
+        "mlf_fit_params": {}
+      },
+      "capabilities": {
+        "uses_historical_covariates": false,
+        "uses_future_covariates": false,
+        "requires_future_covariates_in_history": false,
+        "required_future_covariate_cols": [],
+        "min_history": 2,
+        "context_length": 672,
+        "tuning_mode": "fixed",
+        "update_mode": "frozen",
+        "supported_update_modes": [
+          "frozen"
+        ]
+      }
+    }
+  }
+}
