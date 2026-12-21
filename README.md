@@ -1,3 +1,17 @@
+## 同济大学《随机过程》期末作业
+
+**天气状态与次日光伏功率预测**　计算机科学与技术学院
+
+刘嘉为、熊凌翔、冉卫贤
+
+[实验报告 PDF](course_project/report/随机过程期末实验报告.pdf) · [Word 版](course_project/report/随机过程期末实验报告.docx) · [课堂汇报 PPT](course_project/presentation/天气状态与次日光伏功率预测.pptx) · [放映版 PDF](course_project/presentation/课堂汇报放映版.pdf) · [下载提交包](随机过程期末作业_提交包.zip)
+
+[复现步骤与结果](course_project/README.md) · [第一题](course_project/task1/) · [第二题](course_project/task2/) · [第三题预测程序](course_project/task3/solution.py) · [离线评测说明](course_project/task3/README.md)
+
+前两题沿用下方明月·万象的路线 B。第三题使用课程提供的模拟数据，复现时请将学生包中的 `train.csv` 放入 `course_project/task3/`。
+
+---
+
 [中文](README.md) | [English](README.en.md)
 
 <div align="center">
