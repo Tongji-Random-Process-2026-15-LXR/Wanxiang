@@ -1,0 +1,2 @@
+PASS: public data grid, CLI replay, 12 cases x 96, bounds, night, reverse order, immutable fit, full-fit smoke test
+run.py sha256 707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d
