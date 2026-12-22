@@ -2,14 +2,14 @@
 
 同济大学计算机科学与技术学院 · 《随机过程》期末作业
 
-刘嘉为（2452059）、熊凌翔（2459321）、冉卫贤（2451750）
+刘嘉为（2452059）、熊凌翔（2459321）、冉卫贤（2453810）
 
 [小组组织 Tongji-Random-Process-2026-15-LXR](https://github.com/Tongji-Random-Process-2026-15-LXR) · [课程 Fork 仓库](https://github.com/Tongji-Random-Process-2026-15-LXR/Wanxiang)
 
 给定次日的辐照度和温度预报，能否利用预报曲线的短时波动和昨天的天气状态，降低光伏功率预测误差？前两题用 PVOD 的单个场站复现滚动评测、解释误差。第三题在三个模拟场站上，把光照的季节变化与天气波动分开，估计低照、波动和高稳三类天气的概率，一次预测次日 96 个点。
 
 - 报告提供 [PDF 阅读版](report/随机过程期末实验报告.pdf) 与 [Word 可编辑版](report/随机过程期末实验报告.docx)。
-- 课堂材料包括 [汇报 PPT](presentation/天气状态与次日光伏功率预测.pptx) 和 [PDF 放映版](presentation/课堂汇报放映版.pdf)。
+- 课堂材料包括 [15 页汇报 PPT](presentation/天气状态与次日光伏功率预测.pptx) 和 [PDF 放映版](presentation/课堂汇报放映版.pdf)。
 - 第三题可查阅 [运行说明](task3/README.md)、[近期研究与方法取舍](task3/research.md)、[分阶段结果](results/q3/summary.csv) 和 [逐日误差](results/q3/rolling.csv)。教师的 [run.py](task3/run.py) 保持原样，正式预测只需 NumPy 和 pandas。
 
 ## 快速自测第三题
