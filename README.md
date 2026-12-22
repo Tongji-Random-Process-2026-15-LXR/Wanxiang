@@ -4,7 +4,7 @@
 
 刘嘉为、熊凌翔、冉卫贤
 
-[实验报告 PDF](course_project/report/随机过程期末实验报告.pdf) · [Word 版](course_project/report/随机过程期末实验报告.docx) · [课堂汇报 PPT](course_project/presentation/天气状态与次日光伏功率预测.pptx) · [放映版 PDF](course_project/presentation/课堂汇报放映版.pdf) · [下载提交包](随机过程期末作业_提交包.zip)
+[实验报告 PDF](course_project/report/随机过程期末实验报告.pdf) · [Word 版](course_project/report/随机过程期末实验报告.docx) · [15 页课堂汇报 PPT](course_project/presentation/天气状态与次日光伏功率预测.pptx) · [放映版 PDF](course_project/presentation/课堂汇报放映版.pdf) · [下载提交包](随机过程期末作业_提交包.zip)
 
 [复现步骤与结果](course_project/README.md) · [第一题](course_project/task1/) · [第二题](course_project/task2/) · [第三题预测程序](course_project/task3/solution.py) · [离线评测说明](course_project/task3/README.md) · [第三题文献调研与消融](course_project/task3/research.md)
 
