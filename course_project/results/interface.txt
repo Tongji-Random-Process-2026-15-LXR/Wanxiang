@@ -1,2 +1,3 @@
-PASS: public data grid, CLI replay, 12 cases x 96, bounds, night, reverse order, immutable fit, full-fit smoke test
+PASS: all 1152 ridge values independently recomputed within 1e-10 MW
+PASS: public data grid, CLI replay, 12 cases x 96, bounds, night, reversed rows and cases, immutable fit, full-fit smoke test
 run.py sha256 707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d

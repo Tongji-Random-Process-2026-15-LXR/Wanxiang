@@ -1,11 +1,11 @@
 复现实验记录　Python 3.12.16，macOS arm64
-从无结果文件的解压目录执行 python run_all.py。以下省略本机绝对路径，相同警告按出现次数汇总在末尾。
+从独立目录执行 python run_all.py。初始无 results 和 figures 目录。以下省略本机绝对路径，相同警告按出现次数汇总在末尾。
 
 Running run_pvod.py
-[I 2026-12-21 19:50:43,365] A new study created in memory with name: no-name-db192146-0f36-4b7c-b1c2-240ffa6543ed
-[I 2026-12-21 19:50:46,992] Trial 0 finished with value: 0.2238749544227492 and parameters: {'fit_intercept': False, 'alpha': 6.028030997340368, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.2238749544227492.
-[I 2026-12-21 19:50:46,993] Trial 1 finished with value: inf and parameters: {'fit_intercept': True, 'alpha': 8.326365835633833, 'target_transforms_idx': 2, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.2238749544227492.
-[I 2026-12-21 19:50:50,597] Trial 2 finished with value: 0.21366987683227476 and parameters: {'fit_intercept': False, 'alpha': 4.562047171833269, 'target_transforms_idx': 5, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 2 with value: 0.21366987683227476.
+[I 2026-12-23 01:19:08,290] A new study created in memory with name: no-name-cf7d2fb6-4aa0-4d1c-b8f3-c8c6092a20e8
+[I 2026-12-23 01:19:12,011] Trial 0 finished with value: 0.2238749544227492 and parameters: {'fit_intercept': False, 'alpha': 6.028030997340368, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-23 01:19:12,011] Trial 1 finished with value: inf and parameters: {'fit_intercept': True, 'alpha': 8.326365835633833, 'target_transforms_idx': 2, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-23 01:19:15,704] Trial 2 finished with value: 0.21366987683227476 and parameters: {'fit_intercept': False, 'alpha': 4.562047171833269, 'target_transforms_idx': 5, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 2 with value: 0.21366987683227476.
 Test comparison:
            model       weight_policy  n_origins  n_predictions      mae     rmse  mean_mase
        AutoRidge              frozen         32           3072 0.350358 0.697265   1.178954
@@ -23,18 +23,18 @@ Ensemble weights: {'AutoRidge': 0.504405424493963, 'SeasonalNaive': 0.4955945755
 AutoRidge        frozen         32           3072 0.350358 0.697265   1.178954
 Reports: course_project/results/q1
 Running compare.py
-[I 2026-12-21 19:50:56,928] A new study created in memory with name: no-name-e65d7d88-7f76-4287-9049-b650f13185bb
-[I 2026-12-21 19:51:00,594] Trial 0 finished with value: 0.2238749544227492 and parameters: {'fit_intercept': False, 'alpha': 6.028030997340368, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.2238749544227492.
-[I 2026-12-21 19:51:00,595] Trial 1 finished with value: inf and parameters: {'fit_intercept': True, 'alpha': 8.326365835633833, 'target_transforms_idx': 2, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.2238749544227492.
-[I 2026-12-21 19:51:04,236] Trial 2 finished with value: 0.21366987683227476 and parameters: {'fit_intercept': False, 'alpha': 4.562047171833269, 'target_transforms_idx': 5, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 2 with value: 0.21366987683227476.
-[I 2026-12-21 19:51:05,840] A new study created in memory with name: no-name-e7641455-e72e-4e8e-ad6e-096d93a0de3c
-[I 2026-12-21 19:51:16,468] Trial 0 finished with value: 0.484953596825028 and parameters: {'n_estimators': 48, 'max_depth': 7, 'min_samples_leaf': 13, 'target_transforms_idx': 3, 'lags_idx': 1, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.484953596825028.
-[I 2026-12-21 19:51:16,468] Trial 1 finished with value: inf and parameters: {'n_estimators': 64, 'max_depth': 9, 'min_samples_leaf': 21, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.484953596825028.
-[I 2026-12-21 19:51:27,723] Trial 2 finished with value: 0.8433765186463488 and parameters: {'n_estimators': 48, 'max_depth': 7, 'min_samples_leaf': 24, 'target_transforms_idx': 3, 'lags_idx': 0, 'lag_transforms_idx': 2}. Best is trial 0 with value: 0.484953596825028.
-[I 2026-12-21 19:51:30,827] A new study created in memory with name: no-name-f886acc9-a244-4b01-b78c-3ca4d3b38ec5
-[I 2026-12-21 19:51:35,363] Trial 0 finished with value: 0.5037168302914793 and parameters: {'n_estimators': 70, 'num_leaves': 14, 'target_transforms_idx': 4, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.5037168302914793.
-[I 2026-12-21 19:51:40,130] Trial 1 finished with value: 0.785532808484872 and parameters: {'n_estimators': 70, 'num_leaves': 20, 'target_transforms_idx': 0, 'lags_idx': 0, 'lag_transforms_idx': 2}. Best is trial 0 with value: 0.5037168302914793.
-[I 2026-12-21 19:51:44,670] Trial 2 finished with value: 0.564853462764982 and parameters: {'n_estimators': 70, 'num_leaves': 16, 'target_transforms_idx': 2, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.5037168302914793.
+[I 2026-12-23 01:19:22,809] A new study created in memory with name: no-name-ca82a4f6-93a4-4d8e-a5db-f4920050d4bb
+[I 2026-12-23 01:19:26,661] Trial 0 finished with value: 0.2238749544227492 and parameters: {'fit_intercept': False, 'alpha': 6.028030997340368, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-23 01:19:26,662] Trial 1 finished with value: inf and parameters: {'fit_intercept': True, 'alpha': 8.326365835633833, 'target_transforms_idx': 2, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-23 01:19:30,447] Trial 2 finished with value: 0.21366987683227476 and parameters: {'fit_intercept': False, 'alpha': 4.562047171833269, 'target_transforms_idx': 5, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 2 with value: 0.21366987683227476.
+[I 2026-12-23 01:19:32,128] A new study created in memory with name: no-name-23dfbd76-2d03-47c3-99b2-a0c4c461642a
+[I 2026-12-23 01:19:43,003] Trial 0 finished with value: 0.484953596825028 and parameters: {'n_estimators': 48, 'max_depth': 7, 'min_samples_leaf': 13, 'target_transforms_idx': 3, 'lags_idx': 1, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.484953596825028.
+[I 2026-12-23 01:19:43,004] Trial 1 finished with value: inf and parameters: {'n_estimators': 64, 'max_depth': 9, 'min_samples_leaf': 21, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.484953596825028.
+[I 2026-12-23 01:19:54,495] Trial 2 finished with value: 0.8433765186463488 and parameters: {'n_estimators': 48, 'max_depth': 7, 'min_samples_leaf': 24, 'target_transforms_idx': 3, 'lags_idx': 0, 'lag_transforms_idx': 2}. Best is trial 0 with value: 0.484953596825028.
+[I 2026-12-23 01:19:57,698] A new study created in memory with name: no-name-b8b0ea06-bb61-41fa-8c06-06f8d1bc3c98
+[I 2026-12-23 01:20:02,333] Trial 0 finished with value: 0.5037168302914793 and parameters: {'n_estimators': 70, 'num_leaves': 14, 'target_transforms_idx': 4, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.5037168302914793.
+[I 2026-12-23 01:20:07,226] Trial 1 finished with value: 0.785532808484872 and parameters: {'n_estimators': 70, 'num_leaves': 20, 'target_transforms_idx': 0, 'lags_idx': 0, 'lag_transforms_idx': 2}. Best is trial 0 with value: 0.5037168302914793.
+[I 2026-12-23 01:20:11,885] Trial 2 finished with value: 0.564853462764982 and parameters: {'n_estimators': 70, 'num_leaves': 16, 'target_transforms_idx': 2, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.5037168302914793.
               model weight_policy  n_origins  ...       mae      rmse  mean_mase
 1         AutoRidge        frozen         32  ...  0.499290  0.961381   1.972805
 0     SeasonalNaive        frozen         32  ...  0.508167  1.031854   2.000066
@@ -101,49 +101,61 @@ Running task3/bandwidth.py
 14  0.075  0.016  10.0  3.1215  2.4693  2.7954
 2   0.045  0.009  10.0  3.1203  2.4721  2.7962
 Running task3/evaluate.py
-       naive   ridge  physical  weather    week  markov
+early
+        ridge  previous   no_vol   markov    final
 fold
-141   6.0432  3.8087    3.6414   3.2922  3.3753  3.1064
-189   3.9406  3.1511    3.1221   2.4860  2.4935  2.4398
-237   4.9140  2.9600    2.8524   2.4570  2.4712  2.3697
-285   3.4156  2.6807    2.2681   1.9351  1.9448  1.9048
-       naive   ridge  physical  weather    week  markov
-site
-A     4.0972  3.0324    2.8344   2.4517  2.4228  2.2853
-B     4.9400  3.3836    3.2701   2.8383  2.8960  2.7864
-C     4.6979  3.0343    2.8085   2.3377  2.3949  2.2937
-naive       4.5784
-ridge       3.1501
-physical    2.9710
-weather     2.5426
-week        2.5712
-markov      2.4552
-       naive   ridge  physical  weather    week  markov
+45    2.70377   2.47863  2.30114  1.82514  1.82928
+93    4.34129   3.47902  3.61106  3.05049  2.99736
+rolling
+        ridge  previous   no_vol   markov    final
 fold
-333   2.4727  1.8383    2.2208   1.8697  1.7624  1.7391
-       naive   ridge  physical  weather    week  markov
-site
-A     1.9538  1.8259    2.1607   1.5131  1.5380  1.5622
-B     2.0780  2.0220    1.8570   1.8565  1.7952  1.5116
-C     3.3862  1.6672    2.6445   2.2393  1.9538  2.1435
-naive       2.4727
-ridge       1.8383
-physical    2.2208
-weather     1.8697
-week        1.7624
-markov      1.7391
+141   3.80873   3.10644  3.33753  2.76545  2.68876
+189   3.15107   2.43978  2.47067  2.08977  2.09757
+237   2.95997   2.36968  2.60451  2.16020  2.15976
+285   2.68071   1.90478  1.98687  1.56491  1.56141
+public
+        ridge  previous   no_vol   markov    final
+fold
+333   1.83835   1.73909  1.43281  1.27089  1.27079
+Running task3/trees.py
+      extra_base  lgbm_base  extra_signal  lgbm_signal
+fold
+45       2.47681    2.47831       2.06571      2.43634
+93       3.88466    3.86559       3.40379      3.45456
+141      3.69929    3.55757       3.17053      3.09173
+189      2.61151    2.68697       2.26284      2.34651
+237      2.70331    2.63394       2.36612      2.31793
+285      2.04934    2.12082       1.65154      1.70627
+333      2.25555    1.80070       1.40035      1.48159
 Running task3/diagnose.py
-         average_gap    lower    upper
-ridge        0.68311  0.47506  0.89620
-weather      0.05883 -0.06732  0.19803
-week         0.07078 -0.03045  0.19374
+              average_gap    lower    upper  wins    n
+comparator
+naive             2.30422  2.01193  2.59179   211  246
+ridge             0.95976  0.76456  1.17870   185  246
+previous          0.27665  0.16770  0.37572   151  246
+physical          0.69967  0.51335  0.90382   166  246
+no_vol            0.43511  0.33317  0.54623   155  246
+daily             0.10798  0.06858  0.14554   146  246
+hard              0.00664 -0.00337  0.01682   112  246
+mean              0.00010 -0.01730  0.01729   131  246
+bound10           0.20632  0.10792  0.31566    91  246
+bound25           0.01975 -0.00700  0.05224    23  246
+weather           0.06898 -0.10373  0.25863   117  246
+week              0.02259 -0.01953  0.07414   110  246
+markov            0.00198 -0.00024  0.00468   106  246
+extra_base        0.51575  0.42292  0.61277   163  246
+lgbm_base         0.51680  0.42113  0.61730   170  246
+extra_signal      0.14825  0.08834  0.21333   149  246
+lgbm_signal       0.15152  0.04023  0.25073   140  246
 Running task3/run.py
 SeasonalNaive validation nMAE = 2.4727%
-solution validation nMAE = 1.7391%
+solution validation nMAE = 1.2708%
 Running task3/checks.py
-PASS: public data grid, CLI replay, 12 cases x 96, bounds, night, reverse order, immutable fit, full-fit smoke test
+PASS: all 1152 ridge values independently recomputed within 1e-10 MW
+PASS: public data grid, CLI replay, 12 cases x 96, bounds, night, reversed rows and cases, immutable fit, full-fit smoke test
 run.py sha256 707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d
 Running plot_results.py
+Positive dates 59 82 range -2.7882012267423297 1.9403482881873517
 
 警告汇总
 356 x ENV/lib/python3.12/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: divide by zero encountered in matmul
@@ -155,6 +167,6 @@ Running plot_results.py
 1 x ORIGINAL_BASELINE/solution.py:9: RuntimeWarning: divide by zero encountered in matmul
 1 x ORIGINAL_BASELINE/solution.py:9: RuntimeWarning: overflow encountered in matmul
 1 x ORIGINAL_BASELINE/solution.py:9: RuntimeWarning: invalid value encountered in matmul
-5 x course_project/task3/original.py:9: RuntimeWarning: divide by zero encountered in matmul
-5 x course_project/task3/original.py:9: RuntimeWarning: overflow encountered in matmul
-5 x course_project/task3/original.py:9: RuntimeWarning: invalid value encountered in matmul
+7 x course_project/task3/original.py:9: RuntimeWarning: divide by zero encountered in matmul
+7 x course_project/task3/original.py:9: RuntimeWarning: overflow encountered in matmul
+7 x course_project/task3/original.py:9: RuntimeWarning: invalid value encountered in matmul
