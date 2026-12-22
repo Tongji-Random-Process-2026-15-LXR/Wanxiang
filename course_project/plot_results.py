@@ -70,7 +70,7 @@ def plot_student():
     fig,axes=plt.subplots(1,3,figsize=(8.8,2.56))
     cmap=colors.LinearSegmentedColormap.from_list('sky',['#F4F7FA','#A9D9D4','#007165','#033D4C'])
     for pos,(ax,(name,station)) in enumerate(zip(axes,fit['sites'].items())):
-        mat=np.array(station['T'])
+        mat=np.array(station['trans'])
         ax.imshow(mat,cmap=cmap,vmin=0,vmax=.9)
         labels=['低照','波动','高稳']
         ax.set_xticks([0,1,2],labels,fontsize=10)
@@ -81,26 +81,72 @@ def plot_student():
         ax.set_title('场站 '+name,pad=8,fontsize=12)
     fig.subplots_adjust(wspace=.38);save(fig,'04_transition')
     p=pd.read_csv(RES/'q3/predictions.csv')
-    fig,axes=plt.subplots(1,2,figsize=(8.7,3.05))
-    for ax,(s,dt,txt) in zip(axes,[('B','2025-12-31','B 站，12 月 31 日'),('C','2025-12-15','C 站，12 月 15 日')]):
-        a=p[(p.site==s)&p.time.str.startswith(dt)]
-        for col,l,c,ls in [('target','实测功率',ink,'-'),('ridge','原始岭回归',amber,'--'),('markov','转移加权模型',teal,'-')]:
-            ax.plot(a[col].to_numpy(),label=l,lw=2,color=c,ls=ls)
-        ax.set_title(txt,fontsize=11.6);ax.set_xlim(23,77);ax.set_xticks([24,40,56,72],['06:00','10:00','14:00','18:00'])
+    fig,axes=plt.subplots(1,2,figsize=(8.9,3.15),sharey=True)
+    for ax,dt,txt in zip(axes,['2025-12-07','2025-12-15'],
+                         ['12 月 7 日，修正了高估','12 月 15 日，仍然高估']):
+        sample=p[(p.site=='C')&p.time.str.startswith(dt)]
+        for col,label,c,ls,lw in [('target','实测功率',ink,'-',2.6),
+                ('ridge','原始岭回归',amber,'--',1.75), ('previous','旧版相似日',blue,':',2.4),
+                ('final','新版三状态',teal,'-',2.15)]:
+            ax.plot(sample[col].to_numpy(),label=label,lw=lw,color=c,ls=ls)
+        ax.axvline(48,ls=':',lw=.95,color=muted,zorder=0)
+        ax.set_title(txt,fontsize=11.7,pad=8)
+        ax.set_xlim(23,77);ax.set_xticks([24,40,56,72],['06:00','10:00','14:00','18:00'])
         ax.set_ylim(-.25,15);ax.grid(axis='y',lw=.6,color='#D9E2E8')
-    axes[0].set_ylabel('功率（MW）');fig.legend(*axes[0].get_legend_handles_labels(),loc='lower center',ncol=3,bbox_to_anchor=(.5,.995))
+    axes[0].set_ylabel('C 站功率（MW）')
+    fig.subplots_adjust(wspace=.13)
+    fig.legend(*axes[0].get_legend_handles_labels(),loc='lower center',ncol=4,
+               bbox_to_anchor=(.5,.997),fontsize=10.5,columnspacing=1.5)
     save(fig,'05_examples')
     raw=pd.read_csv(RES/'q3/rolling.csv')
-    comp=raw[raw.fold>=237].groupby('date')[['ridge','weather','markov']].mean()
-    fig,ax=make(height=2.8)
-    gap=comp.ridge-comp.markov
+    comp=raw[raw.fold>=237].groupby('date')[['previous','final']].mean()
+    fig,ax=make(height=2.65)
+    gap=comp.previous-comp.final
     ax.bar(np.arange(len(gap)),gap,color=np.where(gap>0,teal,red),width=.85)
     ax.axhline(0,color=ink,lw=.8);ax.axvline(40.5,color=muted,ls=':',lw=1.1)
     loc=[0,12,24,36,45,57,69,81]
-    ax.set_xticks(loc,[comp.index[i][5:] for i in loc]); ax.set_xlim(-1,82)
-    ax.set_ylabel('nMAE 降幅（百分点）')
-    ax.set_xlabel('预测日期（2025 年，虚线处分隔两个验证时段）')
+    ax.set_xticks(loc,[comp.index[i][5:] for i in loc]);ax.set_xlim(-1,82)
+    ax.set_ylabel('旧版减新版（百分点）')
+    ax.set_xlabel('预测日期（2025 年，虚线分隔两个复核时段）')
+    print('Positive dates',int((gap>0).sum()),len(gap),'range',gap.min(),gap.max())
     save(fig,'06_daily')
+    # Same prefix as the public driver; the scatter contains only training days.
+    from task3 import solution as sol
+    data=pd.read_csv(ROOT/'task3/train.csv',parse_dates=['time'])
+    train=data[data.time<'2025-11-30'].sort_values(['site','time'])
+    model=sol.fit(train)
+    b=sol._basis(train); ids=np.unique(train.site.to_numpy()[::96],return_inverse=True)[1].ravel()
+    shape=sol._shape(model['param'],ids,b)
+    h,daily=sol._forecast_signal(shape,sol._mat(train,'nwp_ghi'),sol._mat(train,'nwp_temp'),model,b)
+    _,v=sol._observations(sol._mat(train,'lmd_ghi'),shape,sol._dot(b,model['amp']),model['ob'])
+    z=sol._states(v,model['centers'])
+    fig,ax=make(8.65,3.35)
+    for j,label,c,marker in [(0,'低照',blue,'o'),(1,'波动',amber,'^'),(2,'高稳',teal,'s')]:
+        ix=z==j
+        ax.scatter(daily[ix,0],np.exp(daily[ix,1]),label=f'{label}（{ix.sum()} 站日）',
+                   c=c,marker=marker,s=15,alpha=.76,lw=.2,edgecolors='white')
+    ax.set_ylim(.098,.302)
+    ax.set_yticks([.10,.14,.18,.22,.26,.30])
+    ax.set_ylabel('预报信号相邻差的均方根')
+    ax.set_xlabel('预报信号日均值（经 logit 变换）')
+    legend(ax,3);save(fig,'08_signal')
+    ci=pd.read_csv(RES/'q3/paired.csv',index_col=0)
+    keys=['no_vol','bound10','daily','weather','week','hard','markov']
+    labels=['去掉预报波动量','订正上限为 10%','去掉日内偏差','只用本站长期频率','七日转移等权','只选概率最高状态','去掉持续天数']
+    fig,ax=plt.subplots(figsize=(8.5,3.28))
+    ax.axvline(0,color=ink,lw=.9)
+    for j,key in enumerate(keys):
+        row=ci.loc[key];x=row.average_gap
+        c=teal if row.lower>0 else muted
+        ax.plot([row.lower,row.upper],[j,j],lw=2.2,color=c,solid_capstyle='round')
+        ax.plot(x,j,'o',color=c,ms=7,mec='white',mew=.75)
+        ax.text(.595,j,f'{x:+.3f}',color=c,va='center',ha='left',fontsize=10)
+    ax.set_yticks(range(len(keys)),labels)
+    ax.invert_yaxis()
+    ax.set_xticks(np.arange(-.1,.61,.1));ax.set_xlim(-.14,.705)
+    ax.grid(axis='x',lw=.6,color='#D9E2E8')
+    ax.set_xlabel('对照组 nMAE 减去完整模型 nMAE（百分点）')
+    save(fig,'09_ablation')
     f=pd.read_csv(ROOT/'task3/train.csv')
     g=f[(f.site=='A')&(f.time>='2025-05-26')&(f.time<'2025-06-03')]
     fig,ax=make(height=2.35)

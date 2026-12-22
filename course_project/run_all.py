@@ -44,7 +44,7 @@ def main():
         shutil.copyfile(ROOT / 'task3/original.py', tmp / 'solution.py')
         print('Original course baseline', flush=True)
         run(tmp / 'run.py', 'original.txt')
-    for script in ('task3/bandwidth.py', 'task3/evaluate.py', 'task3/diagnose.py'):
+    for script in ('task3/bandwidth.py', 'task3/evaluate.py', 'task3/trees.py', 'task3/diagnose.py'):
         run(script)
     run('task3/run.py', 'current.txt')
     run('task3/checks.py', 'interface.txt')
