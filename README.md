@@ -6,7 +6,9 @@
 
 [实验报告 PDF](course_project/report/随机过程期末实验报告.pdf) · [Word 版](course_project/report/随机过程期末实验报告.docx) · [课堂汇报 PPT](course_project/presentation/天气状态与次日光伏功率预测.pptx) · [放映版 PDF](course_project/presentation/课堂汇报放映版.pdf) · [下载提交包](随机过程期末作业_提交包.zip)
 
-[复现步骤与结果](course_project/README.md) · [第一题](course_project/task1/) · [第二题](course_project/task2/) · [第三题预测程序](course_project/task3/solution.py) · [离线评测说明](course_project/task3/README.md)
+[复现步骤与结果](course_project/README.md) · [第一题](course_project/task1/) · [第二题](course_project/task2/) · [第三题预测程序](course_project/task3/solution.py) · [离线评测说明](course_project/task3/README.md) · [第三题文献调研与消融](course_project/task3/research.md)
+
+第三题使用预报曲线的短时波动和历史天气状态预测次日 96 点功率。三站平均 nMAE 在 12 个公开自测站日上由旧版的 1.7391% 降至 **1.2708%**，在 246 个跨季节复核站日上由 2.1372% 降至 **1.8606%**。[完整分数表](course_project/results/q3/summary.csv)列出各方案在同一批样本上的表现。正式盲测由课程组另行评分。
 
 前两题沿用下方明月·万象的路线 B。第三题使用课程提供的模拟数据，复现时请将学生包中的 `train.csv` 放入 `course_project/task3/`。
 
