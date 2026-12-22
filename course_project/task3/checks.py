@@ -19,7 +19,9 @@ def main():
         assert v.shape==(96,) and np.isfinite(v).all()
         assert np.all((0<=v)&(v<=f.capacity_mw.to_numpy()))
         assert np.all(v[f.nwp_ghi.to_numpy()==0]==0)
-        assert np.allclose(reference.markov.iloc[96*idx:96*(idx+1)],v)
+        assert np.allclose(reference.final.iloc[96*idx:96*(idx+1)],v)
+        assert np.array_equal(sol.predict(model,h.iloc[::-1],f.iloc[::-1]),v[::-1])
+        assert np.array_equal(sol.predict(model,h,f),v)
         hist.append(h.assign(case_id=cid))
         fore.append(f.assign(case_id=cid))
         preds[cid]=v;ys[cid]=y
@@ -38,6 +40,17 @@ def main():
         assert len(out)==1152
         for k,v in preds.items():
             assert np.allclose(out[out.case_id==k].prediction_mw,v)
+    # A pairwise recalculation also checks the original BLAS dot products.
+    for s,group in train.groupby('site'):
+        x=group.nwp_ghi.to_numpy()/1000
+        y=(group.power_mw/group.capacity_mw).to_numpy()
+        coeff=np.sum(x*y)/(np.sum(x*x)+1.)
+        for h,f in zip(hist,fore):
+            if s!=f.site.iloc[0]:continue
+            a=reference[(reference.site==s)&(reference.time==str(f.time.iloc[0]))]
+            k=a.index[0]
+            val=np.clip(coeff*f.nwp_ghi.to_numpy()/1000,0,1)*f.capacity_mw.to_numpy()
+            np.testing.assert_allclose(reference.ridge.iloc[k:k+96],val,rtol=0,atol=1.e-10)
     full=sol.fit(df)
     for h,f in zip(hist,fore):
         # Exercise the full-year fit and next-year dates without scoring reused inputs.
@@ -45,7 +58,8 @@ def main():
         h.time+=pd.Timedelta(days=365);f.time+=pd.Timedelta(days=365)
         v=sol.predict(full,h,f)
         assert v.shape==(96,) and np.isfinite(v).all()
-    print('PASS: public data grid, CLI replay, 12 cases x 96, bounds, night, reverse order, immutable fit, full-fit smoke test')
+    print('PASS: all 1152 ridge values independently recomputed within 1e-10 MW')
+    print('PASS: public data grid, CLI replay, 12 cases x 96, bounds, night, reversed rows and cases, immutable fit, full-fit smoke test')
     print('run.py sha256',hashlib.sha256((D/'run.py').read_bytes()).hexdigest())
 
 if __name__=='__main__': main()

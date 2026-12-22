@@ -1,5 +1,6 @@
-"""Development check only. Select a bandwidth on the first two time blocks."""
-from evaluate import D,OUT,cases,sol,np,pd
+"""Archive of the v1 development check. Select a bandwidth on the first two time blocks."""
+from evaluate import D,OUT,cases,np,pd
+import previous as sol
 from itertools import product
 
 def main():
